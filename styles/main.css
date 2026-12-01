@@ -113,9 +113,17 @@ nav ul {
   display: flex;
 }
 
+/* equal-width tabs spanning exactly the content width, so the bar
+   lines up with the header text and section headings on both sides */
+nav li {
+  flex: 1 1 0;
+}
+
 nav a {
   display: block;
-  padding: 0.85rem 1.1rem;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -334,8 +342,7 @@ section h2 {
 }
 
 .abstract-box {
-  width: fit-content;
-  max-width: 100%;
+  width: 100%;              /* fills the upcoming card; was fit-content */
   background: var(--paper);
   border: 1px solid var(--rule);
   padding: 1.25rem 1.5rem;
@@ -353,7 +360,7 @@ section h2 {
 }
 
 .abstract-text {
-  max-width: 70ch;
+  max-width: 70ch;          /* keeps lines readable on very wide cards */
   white-space: pre-line;
 }
 
@@ -943,6 +950,22 @@ footer {
 
   nav ul {
     overflow-x: auto;
+  }
+
+  nav li {
+    flex: 1 0 auto;
+  }
+
+  nav a {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* header, nav and content share one side margin on phones */
+  .header-inner,
+  nav ul {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
   }
 
   main {
