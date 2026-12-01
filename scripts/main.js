@@ -1,642 +1,980 @@
-// ==========================================
-// SEMINAR CONFIG — edit ONLY here
-// Changes the header, the "Upcoming" card and the default location.
-// A talk's own "location" in data.json still overrides the hall.
-// ==========================================
-const SEMINAR_CONFIG = {
-  day: "Thursday",
-  startTime: "12:30 PM",
-  endTime: "01:30 PM",
-  hall: "B108"
-};
-
-// ==========================================
-// 0. UTILITY FUNCTIONS
-// ==========================================
-function getAcademicYearInfo(dateObj) {
-  const month = dateObj.getMonth(); // 0 is Jan, 7 is Aug
-  let startYear = dateObj.getFullYear();
-
-  // If month is before August, we are still in the previous academic year
-  if (month < 7) startYear -= 1;
-
-  const nextYearShort = (startYear + 1).toString().slice(-2);
-
-  return {
-    string: `${startYear}–${nextYearShort}`, // e.g., "2025–26"
-    startYear: startYear                     // e.g., 2025
-  };
+:root {
+  --ink: #1a1614;
+  --ink-muted: #5a504a;
+  --ink-faint: #70665e;   /* >= 4.8:1 on every background used */
+  --paper: #faf8f4;
+  --paper-warm: #f3efe8;
+  --rule: #d8d0c4;
+  --line: #bdb2a2;        /* timeline rail */
+  --accent: #8b1a1a;
+  --accent-light: #f5ece8;
+  --mono: 'DM Mono', monospace;
+  --serif: 'EB Garamond', Georgia, serif;
 }
 
-// Fills every [data-seminar="..."] element in index.html from SEMINAR_CONFIG
-function applySeminarConfig() {
-  const { day, startTime, endTime, hall } = SEMINAR_CONFIG;
-  const values = {
-    schedule: `Every ${day}, ${startTime} – ${endTime}`,
-    hall: hall
-  };
-
-  document.querySelectorAll("[data-seminar]").forEach(el => {
-    const value = values[el.dataset.seminar];
-    if (value !== undefined) el.textContent = value;
-  });
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-// ==========================================
-// 1. NAVIGATION SCROLL LOGIC
-// ==========================================
-function initNavigation() {
-  // The page is four rows: two of them hold two side-by-side sections, so
-  // the nav tracks the rows (.split wrappers) and the full-width sections.
-  const sections = document.querySelectorAll("main > section, main > .split");
-  const navLinks = document.querySelectorAll("nav a");
+html {
+  scroll-behavior: smooth;
+}
 
-  function updateActiveLink() {
-    let currentSection = "";
-    sections.forEach(section => {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= 120 && rect.bottom >= 120) {
-        currentSection = section.getAttribute("id");
-      }
-    });
+body {
+  font-family: var(--serif);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.75;
+}
 
-    navLinks.forEach(link => {
-      link.classList.remove("active");
-      if (link.getAttribute("href") === "#" + currentSection) {
-        link.classList.add("active");
-      }
-    });
+/* ── Keyboard focus ── */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* the mobile nav scrolls sideways and would clip an outer outline */
+nav a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ── Header ── */
+header {
+  border-bottom: 1px solid var(--rule);
+  padding: 3rem 0 2rem;
+  background: var(--paper);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.series-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+header h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.title-arrow {
+  color: var(--accent);
+  font-weight: 400;
+  margin: 0 0.1em;
+}
+
+.header-meta {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.header-meta span::before {
+  content: '· ';
+  color: var(--ink-faint);
+}
+
+.header-meta span:first-child::before {
+  content: '';
+}
+
+/* ── Nav ── */
+nav {
+  background: var(--paper-warm);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav ul {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  list-style: none;
+  display: flex;
+}
+
+/* equal-width tabs spanning exactly the content width, so the bar
+   lines up with the header text and section headings on both sides */
+nav li {
+  flex: 1 1 0;
+}
+
+nav a {
+  display: block;
+  padding: 0.85rem 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Layout ── */
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+
+section,
+.split {
+  scroll-margin-top: 90px;
+}
+
+section {
+  margin-bottom: 5rem;
+}
+
+/* ── Two-column rows ──
+   .split wraps two sections that sit side by side on wide screens
+   and stack (with the normal section spacing) on narrower ones. */
+@media (min-width: 1100px) {
+  .split {
+    display: grid;
+    gap: 3rem;
+    margin-bottom: 5rem;
   }
 
-  window.addEventListener("scroll", updateActiveLink);
-  updateActiveLink();
-}
-
-// ==========================================
-// 2. LIGHTBOX LOGIC
-// ==========================================
-function initLightbox() {
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxClose = document.getElementById("lightbox-close");
-
-  if (!lightbox || !lightboxImg || !lightboxClose) return;
-
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(".gallery-item img")) {
-      lightboxImg.src = e.target.src;
-      lightboxImg.alt = e.target.alt;
-      lightbox.classList.add("active");
-    }
-  });
-
-  lightboxClose.addEventListener("click", () => {
-    lightbox.classList.remove("active");
-  });
-
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) {
-      lightbox.classList.remove("active");
-    }
-  });
-}
-
-// ==========================================
-// 3. ABSTRACT DROPDOWN TOGGLE (Past Lectures)
-// ==========================================
-function initAbstractToggles() {
-  const pastContainer = document.getElementById("past-container");
-  if (!pastContainer) return;
-
-  // Delegated listener: works for entries added later via "Show more"
-  pastContainer.addEventListener("click", (e) => {
-    const btn = e.target.closest(".abstract-toggle");
-    if (!btn) return;
-
-    const info = btn.closest(".seminar-info");
-    const dropdown = info ? info.querySelector(".abstract-dropdown") : null;
-    if (!dropdown) return;
-
-    const isOpen = dropdown.classList.toggle("open");
-    btn.classList.toggle("open", isOpen);
-    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-
-    if (isOpen && window.MathJax) {
-      MathJax.typesetPromise([dropdown]);
-    }
-  });
-}
-
-// ==========================================
-// 4. HTML TEMPLATE GENERATORS
-// ==========================================
-function createUpcomingHTML(lec, formattedDate) {
-  const location = lec.location && lec.location.trim() !== ""
-    ? lec.location
-    : `Hall ${SEMINAR_CONFIG.hall}`;
-
-  return `
-    <div class="upcoming-card">
-      <p class="tag">Next · ${formattedDate}</p>
-      <h3>${lec.title || ""}</h3>
-      <p class="speaker">Presented by ${lec.speaker || ""}</p>
-      <p class="date-line">${formattedDate} · ${SEMINAR_CONFIG.startTime} · ${location}</p>
-      ${lec.abstract_text ? `
-        <div class="abstract-box">
-          <h4>Abstract</h4>
-          <p class="abstract-text">${lec.abstract_text}</p>
-        </div>
-      ` : ''}
-    </div>
-  `;
-}
-
-// Academic-year marker on the timeline (shown before the first talk of each year)
-function createTimelineYearHTML(label) {
-  return `
-    <div class="timeline-year">
-      <div class="timeline-rail" aria-hidden="true"><span class="timeline-node"></span></div>
-      <p class="timeline-year-label">${label}</p>
-    </div>
-  `;
-}
-
-function createPastEntryHTML(entry) {
-  const { lec, formattedDate } = entry;
-
-  // 1. Only true if the field exists, isn't empty spaces, and isn't "N/A"
-  const hasAbstractText = lec.abstract_text && lec.abstract_text.trim() !== "";
-  const hasAbstractFile = lec.abstract && lec.abstract.trim() !== "" && lec.abstract.trim().toUpperCase() !== "N/A" && lec.abstract.trim() !== "#";
-  const hasNotes = lec.notes && lec.notes.trim() !== "" && lec.notes.trim().toUpperCase() !== "N/A" && lec.notes.trim() !== "#";
-
-  // 2. Clean up Speaker, Topic, Location so "N/A" doesn't show up as text/tags
-  const showSpeaker = lec.speaker && lec.speaker.trim() !== "" && lec.speaker.trim().toUpperCase() !== "N/A";
-  const showTopic = lec.topic && lec.topic.trim() !== "" && lec.topic.trim().toUpperCase() !== "N/A";
-  const showLocation = lec.location && lec.location.trim() !== "" && lec.location.trim().toUpperCase() !== "N/A";
-
-  // Prefer the inline text dropdown; fall back to a plain PDF link when
-  // an entry has a file but no abstract_text populated yet.
-  const abstractLinkHTML = hasAbstractText
-    ? `<button class="abstract-toggle" type="button" aria-expanded="false">Abstract <span class="abstract-arrow">▾</span></button>`
-    : (hasAbstractFile ? `<a href="${lec.abstract}" target="_blank" rel="noopener noreferrer">Abstract</a>` : '');
-
-  return `
-    ${entry.yearLabel ? createTimelineYearHTML(entry.yearLabel) : ""}
-    <div class="seminar-entry${entry.isLatest ? " is-latest" : ""}">
-      <div class="seminar-date">${formattedDate}</div>
-      <div class="timeline-rail" aria-hidden="true"><span class="timeline-node"></span></div>
-      <div class="seminar-info">
-        <h3>${lec.title || ""}</h3>
-
-        ${showSpeaker ? `<p class="speaker">${lec.speaker}</p>` : ""}
-        ${showTopic ? `<span class="topic-tag">${lec.topic}</span>` : ""}
-        ${showLocation ? `<p class="location-line">${lec.location}</p>` : ""}
-
-        <div class="links">
-          ${abstractLinkHTML}
-          ${hasNotes ? `<a href="${lec.notes}" target="_blank" rel="noopener noreferrer">Notes</a>` : ''}
-        </div>
-
-        ${hasAbstractText ? `
-          <div class="abstract-dropdown">
-            <p class="abstract-dropdown-text">${lec.abstract_text}</p>
-          </div>
-        ` : ''}
-      </div>
-    </div>
-  `;
-}
-
-function createScheduleRowHTML(lec, formattedDate, isPast, isOlder = false) {
-  return `
-    <tr data-topic="${(lec.topic || '').toLowerCase()}"${isOlder ? ' data-older="true"' : ''}>
-      <td class="date-cell">${formattedDate}</td>
-      <td>${lec.speaker || ""}</td>
-      <td>${lec.topic || ""}</td>
-      <td>
-        <span class="status-badge ${isPast ? 'badge-done' : 'badge-upcoming'}">
-          ${isPast ? 'Completed' : 'Upcoming'}
-        </span>
-      </td>
-    </tr>
-  `;
-}
-
-function createGalleryHTML(lec) {
-  return `
-    <div class="gallery-item">
-      <img src="${lec.image}" alt="Seminar Photo" loading="lazy">
-    </div>
-  `;
-}
-
-// ==========================================
-// 5. GALLERY CAROUSEL
-// ==========================================
-let galleryTimer = null;
-
-function initGalleryCarousel() {
-
-  const viewport = document.getElementById("gallery-grid");
-  const track = viewport ? viewport.querySelector(".gallery-track-inner") : null;
-  const prev = document.getElementById("gallery-prev");
-  const next = document.getElementById("gallery-next");
-
-  if (!viewport || !track || !prev || !next) return;
-
-  if (galleryTimer) clearInterval(galleryTimer);
-
-  // setCount = how many UNIQUE photos there are (track holds 3 copies
-  // back-to-back, see loadSeminarData). itemStep = px width of one
-  // item including its gap, measured from the actual rendered layout.
-  const setCount = parseInt(track.dataset.setCount, 10);
-  const totalItems = track.children.length;
-  if (!setCount || !totalItems) return;
-
-  const itemStep = track.scrollWidth / totalItems;
-
-  const wrapperEl = viewport.closest(".gallery-wrapper") || viewport;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const STEP_INTERVAL = 3000;  // ms between automatic steps
-  const TRANSITION_MS = 600;
-
-  // Start in the middle copy: gives room to step forward or backward
-  // before ever needing to wrap.
-  let stepIndex = setCount;
-  let resumeTimer = null;
-  const pauseReasons = new Set();
-
-  function setPaused(reason, isPaused) {
-    if (isPaused) pauseReasons.add(reason);
-    else pauseReasons.delete(reason);
+  .split > section {
+    margin-bottom: 0;
+    min-width: 0;
   }
 
-  function applyTransform(withTransition) {
-    track.style.transition = (withTransition && !reduceMotion)
-      ? `transform ${TRANSITION_MS}ms ease`
-      : "none";
-    track.style.transform = `translateX(${-stepIndex * itemStep}px)`;
+  /* row 1: upcoming card (wider) | announcements, equal height */
+  .split-top {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  // After reaching either edge of the 3-copy buffer, jump back by one
-  // full set (instant, no transition) to an identical-looking position
-  // — invisible to the viewer, since the copies are identical content.
-  function recenterIfNeeded() {
-    if (stepIndex <= 0) {
-      stepIndex += setCount;
-      applyTransform(false);
-      void track.offsetWidth; // force reflow before re-enabling transitions
-    } else if (stepIndex >= setCount * 2) {
-      stepIndex -= setCount;
-      applyTransform(false);
-      void track.offsetWidth;
-    }
+  .split-top > section {
+    display: flex;
+    flex-direction: column;
   }
 
-  function step(direction) {
-    stepIndex += direction;
-    applyTransform(true);
-    if (reduceMotion) recenterIfNeeded(); // no transitionend fires when motion is off
+  .split-top #upcoming-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
-  track.addEventListener("transitionend", recenterIfNeeded);
-
-  function tick() {
-    if (pauseReasons.size === 0) step(1);
+  .split-top .upcoming-card,
+  .split-top .announcement-card {
+    flex: 1;
   }
 
-  function nudge(direction) {
-    step(direction);
-    setPaused("manual", true);
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => setPaused("manual", false), STEP_INTERVAL * 2);
+  /* row 3: past lectures | schedule */
+  .split-lectures {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
   }
 
-  prev.onclick = () => nudge(-1);
-  next.onclick = () => nudge(1);
-
-  wrapperEl.addEventListener("mouseenter", () => setPaused("hover", true));
-  wrapperEl.addEventListener("mouseleave", () => setPaused("hover", false));
-  wrapperEl.addEventListener("focusin", () => setPaused("focus", true));
-  wrapperEl.addEventListener("focusout", () => setPaused("focus", false));
-
-  document.addEventListener("visibilitychange", () => {
-    setPaused("hidden", document.hidden);
-  });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(entries => {
-      setPaused("offscreen", !entries[0].isIntersecting);
-    }).observe(wrapperEl);
+  /* The schedule column is pinned while the (longer) timeline scrolls.
+     Title and filters never move; if the table is expanded past the screen
+     height, only the rows area scrolls, under a pinned header row. */
+  .split-lectures > #schedule {
+    position: sticky;
+    top: 5rem;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 6.5rem);
   }
 
-  applyTransform(false);
-  galleryTimer = setInterval(tick, STEP_INTERVAL);
-}
-
-// ==========================================
-// 6. SCHEDULE: FILTERING + "SHOW EARLIER"
-// ==========================================
-// The current-year table starts collapsed: upcoming talks plus the last few
-// completed ones. Rows before that carry data-older="true" and are revealed
-// by the "Show N earlier" row. Picking a topic filter always searches ALL
-// rows, so a match is never hidden by the collapse.
-function initSchedule(olderCount) {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  // Target ALL table rows, including the dynamically generated archived ones
-  const scheduleRows = document.querySelectorAll('.schedule-table tbody tr[data-topic]');
-  const loadRow = document.querySelector('.schedule-load-row');
-  const loadBtn = loadRow ? loadRow.querySelector('button') : null;
-
-  let activeFilter = 'all';
-  let expanded = false;
-
-  function applyScheduleView() {
-    const filterTerms = activeFilter.split(',').map(t => t.trim());
-
-    scheduleRows.forEach(row => {
-      const topicMatch = filterTerms.some(term => row.dataset.topic.includes(term));
-      const matches = activeFilter === 'all' || topicMatch;
-      const hiddenByCollapse =
-        activeFilter === 'all' && !expanded && row.dataset.older === 'true';
-
-      row.style.display = (matches && !hiddenByCollapse) ? '' : 'none';
-    });
-
-    if (loadRow && loadBtn) {
-      // No collapsed rows to reveal while a topic filter is active
-      loadRow.style.display = activeFilter === 'all' ? '' : 'none';
-      loadBtn.textContent = expanded ? 'Show fewer' : `Show ${olderCount} earlier`;
-      loadBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    }
+  .split-lectures > #schedule > h2,
+  .split-lectures > #schedule > .filter-bar {
+    flex: none;
   }
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      applyScheduleView();
-    });
-  });
-
-  if (loadBtn) {
-    loadBtn.addEventListener('click', () => {
-      expanded = !expanded;
-      applyScheduleView();
-    });
+  .schedule-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    /* room for focus outlines, without shifting alignment */
+    margin: 0 -0.25rem;
+    padding: 0.25rem;
   }
 
-  applyScheduleView();
-}
+  .schedule-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+  }
 
-// ==========================================
-// 7. DATA FETCHING & RENDERING ENGINE
-// ==========================================
-async function loadSeminarData() {
-  try {
-    const res = await fetch('data.json');
-    const data = await res.json();
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const currentAcademicYear = getAcademicYearInfo(today).string;
-
-    const upcomingContainer = document.getElementById("upcoming-container");
-    const pastContainer = document.getElementById("past-container");
-    const scheduleBody = document.getElementById("schedule-body");
-    const archiveContainer = document.getElementById("archive-container");
-    const galleryGrid = document.getElementById("gallery-grid");
-
-    const INITIAL_SHOW = 3;                // past lectures shown before "Show more"
-    const SCHEDULE_PAST_CONTEXT = 8;       // completed talks kept visible in the schedule
-
-    // Sort ascending
-    const sorted = data.lectures.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-    let upcomingShown = false;
-    const pastLectures = [];
-    const scheduleBuckets = {}; // Stores arrays of { lec, formattedDate, isPast } by year
-
-    sorted.forEach(lec => {
-      const lecDate = new Date(lec.date);
-      const formattedDate = lecDate.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'short', year: 'numeric'
-      });
-
-      const isPast = lecDate < today;
-
-      // Determine bucket for this lecture
-      const lecAcademicYear = getAcademicYearInfo(lecDate).string;
-      if (!scheduleBuckets[lecAcademicYear]) {
-        scheduleBuckets[lecAcademicYear] = [];
-      }
-
-      // ── UPCOMING ──
-      if (!isPast && !upcomingShown) {
-        upcomingContainer.innerHTML = createUpcomingHTML(lec, formattedDate);
-        if (window.MathJax) MathJax.typesetPromise([upcomingContainer]);
-        upcomingShown = true;
-      }
-
-      // ── PAST GLOBAL LIST ──
-      if (isPast) {
-        pastLectures.push({ lec, formattedDate });
-      }
-
-      // ── SCHEDULE BUCKETING ──
-      scheduleBuckets[lecAcademicYear].push({ lec, formattedDate, isPast });
-    });
-
-    // ── GALLERY ──
-    if (galleryGrid) {
-      const galleryLectures = [...sorted]
-        .reverse()
-        .filter(lec => lec.image && lec.image.trim() !== "");
-
-      // 3 identical copies back-to-back: lets the stepper move forward
-      // OR backward and always snap invisibly when it hits an edge.
-      let innerHTML = "";
-      for (let i = 0; i < 3; i++) {
-        galleryLectures.forEach(lec => {
-          innerHTML += createGalleryHTML(lec);
-        });
-      }
-
-      // Decorative carousel: the same photos and info already appear,
-      // accessibly, in the Past Lectures list above — so hide this
-      // repeated strip (and its now-redundant nav buttons) from
-      // screen readers and the tab order.
-      galleryGrid.innerHTML =
-        `<div class="gallery-track-inner" data-set-count="${galleryLectures.length}">${innerHTML}</div>`;
-      galleryGrid.closest(".gallery-wrapper")?.setAttribute("aria-hidden", "true");
-      document.querySelectorAll("#gallery-prev, #gallery-next")
-        .forEach(btn => btn.setAttribute("tabindex", "-1"));
-
-      initLightbox();
-      initGalleryCarousel();
-    }
-
-    // ── RENDER MAIN SCHEDULE (Current Year Only) ──
-    const rowsHTML = (rows, olderCount = 0) => rows
-      .map((r, i) => createScheduleRowHTML(r.lec, r.formattedDate, r.isPast, i < olderCount))
-      .join('');
-
-    let olderCount = 0;
-    if (scheduleBuckets[currentAcademicYear]) {
-      const rows = scheduleBuckets[currentAcademicYear];
-
-      // Window = every upcoming talk + the last SCHEDULE_PAST_CONTEXT completed ones
-      const firstUpcoming = rows.findIndex(r => !r.isPast);
-      const anchor = firstUpcoming === -1 ? rows.length : firstUpcoming;
-      olderCount = Math.max(0, anchor - SCHEDULE_PAST_CONTEXT);
-
-      const loadRowHTML = olderCount > 0 ? `
-        <tr class="schedule-load-row">
-          <td colspan="4">
-            <button class="show-more-btn schedule-load-btn" type="button" aria-expanded="false">Show ${olderCount} earlier</button>
-          </td>
-        </tr>
-      ` : '';
-
-      scheduleBody.innerHTML = loadRowHTML + rowsHTML(rows, olderCount);
-    } else {
-      scheduleBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">No lectures scheduled yet for the ${currentAcademicYear} academic year.</td></tr>`;
-    }
-
-    // ── RENDER ARCHIVES (Previous Years) ──
-    if (archiveContainer) {
-      const archivedYears = Object.keys(scheduleBuckets)
-        .filter(year => year !== currentAcademicYear)
-        .sort()
-        .reverse();
-
-      let archiveHTML = '';
-      archivedYears.forEach(year => {
-        archiveHTML += `
-          <details class="archive-schedule">
-            <summary>View ${year} Schedule</summary>
-            <table class="schedule-table">
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Speaker</th>
-                  <th>Topic</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHTML(scheduleBuckets[year])}
-              </tbody>
-            </table>
-          </details>
-        `;
-      });
-      archiveContainer.innerHTML = archiveHTML;
-    }
-
-    // Initialize filters AFTER all tables are built
-    initSchedule(olderCount);
-
-    if (!upcomingShown) {
-      upcomingContainer.innerHTML = `
-        <div class="upcoming-card">
-          <p class="tag">On Break</p>
-          <h3>No upcoming seminar scheduled</h3>
-        </div>
-      `;
-    }
-
-    // ── RENDER PAST LECTURES (Descending with Show More) ──
-    pastLectures.reverse();
-
-    // Timeline metadata: newest talk is highlighted, and the first talk of
-    // each academic year gets a year marker. Done once, before any slicing,
-    // so "Show more" can't split or repeat a marker.
-    pastLectures.forEach((entry, i) => {
-      const year = getAcademicYearInfo(new Date(entry.lec.date)).string;
-      const prevYear = i > 0
-        ? getAcademicYearInfo(new Date(pastLectures[i - 1].lec.date)).string
-        : null;
-      entry.yearLabel = year !== prevYear ? year : "";
-      entry.isLatest = i === 0;
-    });
-
-    if (pastLectures.length === 0) {
-      pastContainer.innerHTML = `<p class="empty-note">No past lectures yet. Check back after the first seminar.</p>`;
-    } else {
-      let pastHTML = "";
-      pastLectures.slice(0, INITIAL_SHOW).forEach(entry => {
-        pastHTML += createPastEntryHTML(entry);
-      });
-      pastContainer.innerHTML = pastHTML;
-      if (window.MathJax) {
-        MathJax.typesetPromise([pastContainer]);
-      }
-
-      if (pastLectures.length > INITIAL_SHOW) {
-        const remaining = pastLectures.length - INITIAL_SHOW;
-        const showMoreBtn = document.createElement("button");
-        showMoreBtn.textContent = `Show ${remaining} more`;
-        showMoreBtn.className = "show-more-btn";
-
-        showMoreBtn.addEventListener("click", () => {
-          pastLectures.slice(INITIAL_SHOW).forEach(entry => {
-            const temp = document.createElement("div");
-            temp.innerHTML = createPastEntryHTML(entry);
-            // an entry can be a year marker + the talk, so move every child
-            Array.from(temp.children).forEach(el => {
-              pastContainer.insertBefore(el, showMoreBtn);
-            });
-          });
-          if (window.MathJax) {
-            MathJax.typesetPromise([pastContainer]);
-          }
-          showMoreBtn.remove();
-        });
-        pastContainer.appendChild(showMoreBtn);
-      }
-    }
-
-  } catch (err) {
-    console.error("Failed to load data:", err);
+  /* narrower column -> narrower date column on the timeline */
+  .split .timeline {
+    --tl-date-col: 6.5rem;
   }
 }
 
-// ==========================================
-// 8. DYNAMIC TIME & COHORT TRACKING
-// ==========================================
-function initDynamicYears() {
-  const today = new Date();
-  const currentYearInfo = getAcademicYearInfo(today);
-
-  document.querySelectorAll('.dynamic-academic-year').forEach(el => {
-    el.textContent = currentYearInfo.string;
-  });
-
-  const ordinals = ["", "st", "nd", "rd", "th", "th"];
-
-  document.querySelectorAll('.dynamic-org-year').forEach(el => {
-    const startYear = parseInt(el.dataset.startYear || "2025", 10);
-
-    let yearInProgram = (currentYearInfo.startYear - startYear) + 1;
-
-    if (yearInProgram > 5) yearInProgram = 5;
-    if (yearInProgram < 1) yearInProgram = 1;
-
-    el.textContent = `${yearInProgram}${ordinals[yearInProgram]} Year PhD`;
-  });
+section h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-// ==========================================
-// 9. INITIALIZE APPLICATION
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  applySeminarConfig();
-  initNavigation();
-  initDynamicYears();
-  initAbstractToggles();
-  loadSeminarData();
-});
+/* ── Announcements ── */
+.announcement-card {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ink-muted);
+  padding: 1.75rem 2rem;
+  background: var(--paper-warm);
+}
+
+.announcement-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.announcement-type {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 2px 8px;
+}
+
+.announcement-date {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.announcement-card h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.announcement-body {
+  max-width: 62ch;
+  font-size: 0.97rem;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.announcement-body a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.announcement-card + .announcement-card {
+  margin-top: 1rem;
+}
+
+/* ── Upcoming ── */
+.upcoming-card {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  padding: 1.75rem 2rem;
+  background: var(--accent-light);
+}
+
+.upcoming-card .tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.upcoming-card h3 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.upcoming-card .speaker {
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-bottom: 0.25rem;
+}
+
+.upcoming-card .date-line {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-faint);
+  margin-bottom: 1.2rem;
+}
+
+.abstract-box {
+  width: 100%;              /* fills the upcoming card; was fit-content */
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.abstract-box h4 {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.75rem;
+}
+
+.abstract-text {
+  max-width: 70ch;          /* keeps lines readable on very wide cards */
+  white-space: pre-line;
+}
+
+/* ── Gallery ── */
+.gallery-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* #gallery-grid: the fixed-width clipping viewport */
+.gallery-track {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* .gallery-track-inner: the wide strip that actually moves (JS sets transform) */
+.gallery-track-inner {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.gallery-item {
+  flex: 0 0 auto;
+}
+
+.gallery-item img {
+  width: 320px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.gallery-nav {
+  background: transparent;
+  border: none;
+
+  color: #8b7f72;
+
+  font-family: "EB Garamond", serif;
+  font-size: 2.5rem;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: color 0.2s ease,
+              transform 0.2s ease;
+
+  padding: 0 0.5rem;
+}
+
+.gallery-nav:hover {
+  color: #5f5347;
+  transform: scale(1.08);
+}
+
+/* ── Lightbox ── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.5rem;
+  right: 2rem;
+  font-size: 2rem;
+  color: white;
+  cursor: pointer;
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+
+/* ── Past Lectures ── */
+.empty-note {
+  color: var(--ink-faint);
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+/* Past lectures as a timeline: dates | rail | talk.
+   The rail is one continuous line made of per-row segments. The most
+   recent talk gets a filled node; each academic year gets a marker. */
+.timeline {
+  --tl-date-col: 7.5rem;
+}
+
+.timeline-year,
+.seminar-entry {
+  display: grid;
+  grid-template-columns: var(--tl-date-col) 2rem 1fr;
+}
+
+.timeline-rail {
+  position: relative;
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-0.5px);
+}
+
+/* the line starts at the first marker, not above it */
+.timeline > :first-child .timeline-rail::before {
+  top: calc(1.5rem + 0.875rem);
+}
+
+.timeline-node {
+  position: absolute;
+  left: 50%;
+  top: calc(1.25rem + 0.875rem - 5.5px);
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  border: 2px solid var(--ink-muted);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.seminar-entry.is-latest .timeline-node {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* academic-year marker */
+.timeline-year .timeline-rail {
+  grid-column: 2;
+}
+
+.timeline-year .timeline-node {
+  top: calc(1.5rem + 0.875rem - 1px);
+  width: 11px;
+  height: 2px;
+  border: none;
+  border-radius: 0;
+  background: var(--ink-muted);
+}
+
+.timeline-year-label {
+  grid-column: 3;
+  padding: 1.5rem 0 0.25rem;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.75rem;
+  color: var(--ink-muted);
+}
+
+.seminar-date {
+  grid-column: 1;
+  padding: 1.25rem 0.5rem 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.75rem;
+  text-align: right;
+  color: var(--ink-faint);
+}
+
+.seminar-info {
+  grid-column: 3;
+  padding: 1.25rem 0 1.5rem;
+}
+
+.seminar-info h3 {
+  font-size: 1.1rem;
+  line-height: 1.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.seminar-info .speaker {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.topic-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  padding: 2px 8px;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.seminar-info .links a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 12px;
+  border-bottom: 1px solid transparent;
+}
+
+.seminar-info .links a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.abstract-toggle {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid transparent;
+}
+
+.abstract-toggle:hover {
+  border-bottom-color: var(--accent);
+}
+
+.abstract-arrow {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  color: currentColor; /* stays the same color as "Abstract" */
+  transition: transform 0.2s ease;
+}
+
+.abstract-toggle.open .abstract-arrow {
+  transform: rotate(180deg);
+}
+
+.abstract-dropdown {
+  width: fit-content;
+  max-width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.35s ease;
+}
+
+.abstract-dropdown.open {
+  max-height: 1200px;
+  opacity: 1;
+  margin-top: 0.85rem;
+}
+
+.abstract-dropdown-text {
+  max-width: 62ch;
+  padding: 1rem 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* ── Show More Button ── */
+.show-more-btn {
+  display: block;
+  margin: 1.5rem auto 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--rule);
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timeline .show-more-btn {
+  margin: 1.25rem 0 0 calc(var(--tl-date-col) + 2rem);
+}
+
+.show-more-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ── Schedule ── */
+.schedule-table {
+  width: 100%;
+  border-collapse: separate;   /* keeps cell borders when the header row is sticky */
+  border-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.schedule-table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: 1px solid var(--rule);
+}
+
+.schedule-table td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.schedule-table th:last-child,
+.schedule-table td:last-child {
+  padding-right: 0;
+  white-space: nowrap;
+}
+
+.schedule-table .date-cell {
+  white-space: nowrap;
+}
+
+/* "Show N earlier" row at the top of the current-year table */
+.schedule-load-row td {
+  padding: 0.6rem 0;
+  white-space: normal;
+}
+
+.schedule-load-btn {
+  margin: 0;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.filter-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ── Status Badges ── */
+.status-badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 3px 8px;
+  border: 1px solid;
+  border-radius: 3px;
+}
+
+.badge-upcoming {
+  color: var(--accent);
+  border-color: #d4a0a0;
+  background: var(--accent-light);
+}
+
+.badge-done {
+  color: #2d5a27;
+  border-color: #a8c8a0;
+  background: #f0f7ee;
+}
+
+/* ── Archive Dropdowns ── */
+.archive-schedule {
+  margin-top: 2rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.archive-schedule summary {
+  padding: 1rem;
+  background-color: #fafafa;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none; /* Hides default arrow in some browsers */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Custom arrow for the dropdown */
+.archive-schedule summary::after {
+  content: "▼";
+  font-size: 0.8rem;
+  color: #666;
+  transition: transform 0.2s ease;
+}
+
+.archive-schedule[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.archive-schedule[open] summary {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* ── Organizers ── */
+.organizer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.organizer-card {
+  border: 1px solid var(--rule);
+  padding: 1.4rem;
+  background: var(--paper);
+  transition: all 0.25s ease;
+}
+
+.organizer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.organizer-card .initials {
+  width: 42px;
+  height: 42px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.organizer-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.organizer-card p {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-bottom: 0.3rem;
+}
+
+.organizer-card a {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.organizer-card a:hover {
+  text-decoration: underline;
+}
+
+/* ── Advisor Card ── */
+.advisor-card {
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  padding: 1.5rem;
+  background: var(--paper-warm);
+}
+
+.advisor-card h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.advisor-card p {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.advisor-sub {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+  margin-top: 0.2rem;
+}
+
+.advisor-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  font-style: normal;
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .organizer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-year,
+  .seminar-entry {
+    grid-template-columns: 1.5rem 1fr;
+  }
+
+  .seminar-entry .timeline-rail,
+  .timeline-year .timeline-rail {
+    grid-column: 1;
+  }
+
+  .seminar-entry .timeline-rail {
+    grid-row: 1 / span 2;
+  }
+
+  .seminar-date {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: 0;
+    text-align: left;
+  }
+
+  .seminar-info {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 0.15rem;
+  }
+
+  .timeline-year-label {
+    grid-column: 2;
+  }
+
+  .timeline .show-more-btn {
+    margin-left: 1.5rem;
+  }
+
+  nav ul {
+    overflow-x: auto;
+  }
+
+  nav li {
+    flex: 1 0 auto;
+  }
+
+  nav a {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* header, nav and content share one side margin on phones */
+  .header-inner,
+  nav ul {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  main {
+    padding: 2rem 1.2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .organizer-grid {
+    grid-template-columns: 1fr;
+  }
+}
