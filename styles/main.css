@@ -105,24 +105,23 @@ nav {
   z-index: 100;
 }
 
+/* Side padding = content margin (2rem) minus the link's own padding (1.1rem),
+   so the first label's text starts exactly where the header and headings do. */
 nav ul {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 calc(2rem - 1.1rem);
   list-style: none;
   display: flex;
 }
 
-/* equal-width tabs spanning exactly the content width, so the bar
-   lines up with the header text and section headings on both sides */
 nav li {
-  flex: 1 1 0;
+  flex: none;
 }
 
 nav a {
   display: block;
-  padding: 0.85rem 0.5rem;
-  text-align: center;
+  padding: 0.85rem 1.1rem;
   white-space: nowrap;
   font-family: var(--mono);
   font-size: 13px;
@@ -952,20 +951,21 @@ footer {
     overflow-x: auto;
   }
 
-  nav li {
-    flex: 1 0 auto;
-  }
-
   nav a {
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  /* header, nav and content share one side margin on phones */
-  .header-inner,
-  nav ul {
+  /* header, nav text and content share one side margin on phones:
+     1.2rem = 0.2rem (nav) + 1rem (link padding) */
+  .header-inner {
     padding-left: 1.2rem;
     padding-right: 1.2rem;
+  }
+
+  nav ul {
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
   }
 
   main {
