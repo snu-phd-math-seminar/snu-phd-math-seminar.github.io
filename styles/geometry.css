@@ -1,0 +1,642 @@
+
+/* =========================================
+   GEOMETRY GROUP SEMINARS
+   Independent visual identity
+   ========================================= */
+
+:root {
+  --geo-ink: #202A35;
+  --geo-ink-muted: #5D6670;
+  --geo-paper: #F7F6F2;
+  --geo-paper-dark: #EEECE5;
+  --geo-white: #FFFFFF;
+  --geo-rule: #DCD9D0;
+  --geo-accent: #A77B45;
+  --geo-accent-light: #EDE3D4;
+  --geo-green: #536D5B;
+  --geo-mono: 'DM Mono', monospace;
+  --geo-serif: 'EB Garamond', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body.geometry-page {
+  font-family: var(--geo-serif);
+  background: var(--geo-paper);
+  color: var(--geo-ink);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.geometry-page a {
+  color: inherit;
+}
+
+.geometry-page a:focus-visible,
+.geometry-page button:focus-visible,
+.geometry-page summary:focus-visible {
+  outline: 2px solid var(--geo-accent);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.geometry-header {
+  background: var(--geo-ink);
+  color: var(--geo-white);
+  padding: 1.5rem 0 4.5rem;
+  border-bottom: 4px solid var(--geo-accent);
+}
+
+.geometry-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.geometry-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.back-link,
+.geometry-nav a,
+.footer-back-link {
+  text-decoration: none;
+}
+
+.back-link {
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  color: #E0D5C5 !important;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #FFFFFF !important;
+}
+
+.institution-label,
+.geometry-eyebrow,
+.section-kicker {
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.institution-label {
+  color: #C7C9CA;
+}
+
+.geometry-eyebrow {
+  color: #D1A978;
+  margin-top: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.geometry-header h1 {
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.geometry-header h1 span {
+  display: block;
+  color: #D5B48A;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 0.15em;
+}
+
+.geometry-intro {
+  max-width: 620px;
+  color: #D4D8DC;
+  font-size: 1.25rem;
+  margin-top: 1.8rem;
+  line-height: 1.55;
+}
+
+.geometry-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-top: 2rem;
+  color: #D5B48A;
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.geometry-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247,246,242,0.97);
+  border-bottom: 1px solid var(--geo-rule);
+  backdrop-filter: blur(10px);
+}
+
+.geometry-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 62px;
+}
+
+.geometry-nav a {
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  color: var(--geo-ink-muted);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.geometry-nav a:hover {
+  color: var(--geo-accent);
+}
+
+.geometry-nav-external {
+  margin-left: auto;
+  color: var(--geo-accent) !important;
+}
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+.geometry-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.geometry-section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--geo-rule);
+  scroll-margin-top: 85px;
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+}
+
+.section-kicker {
+  color: var(--geo-accent);
+  margin-bottom: 0.35rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.loading-message,
+.empty-message {
+  color: var(--geo-ink-muted);
+  font-size: 1rem;
+  padding: 1.5rem 0;
+}
+
+/* =========================================
+   UPCOMING SEMINAR
+   ========================================= */
+
+.upcoming-card {
+  background: var(--geo-white);
+  border: 1px solid var(--geo-rule);
+  border-left: 5px solid var(--geo-accent);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 2rem;
+}
+
+.upcoming-label {
+  display: inline-block;
+  font-family: var(--geo-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  color: var(--geo-accent);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.upcoming-card h3 {
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.7rem;
+}
+
+.upcoming-speaker {
+  font-size: 1.15rem;
+  color: var(--geo-ink-muted);
+}
+
+.upcoming-affiliation {
+  font-size: 0.95rem;
+  color: var(--geo-ink-muted);
+}
+
+.upcoming-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--geo-rule);
+}
+
+.detail-label {
+  display: block;
+  font-family: var(--geo-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--geo-accent);
+  text-transform: uppercase;
+}
+
+.detail-value {
+  font-size: 1rem;
+  color: var(--geo-ink);
+}
+
+.upcoming-topic {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.25rem 0.8rem;
+  background: var(--geo-accent-light);
+  color: #72532F;
+  font-family: var(--geo-mono);
+  font-size: 10px;
+}
+
+.upcoming-abstract {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--geo-rule);
+}
+
+.upcoming-abstract h4,
+.abstract-details summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.abstract-content {
+  color: var(--geo-ink-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.abstract-content p + p {
+  margin-top: 0.8rem;
+}
+
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.resource-links a {
+  color: var(--geo-accent);
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--geo-accent);
+  padding-bottom: 2px;
+}
+
+.resource-links a:hover {
+  color: var(--geo-ink);
+}
+
+.abstract-details {
+  margin-top: 1rem;
+}
+
+.abstract-details summary {
+  cursor: pointer;
+  color: var(--geo-accent);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   PAST SEMINARS TIMELINE
+   ========================================= */
+
+.geometry-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.geometry-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--geo-rule);
+}
+
+.geometry-timeline-entry {
+  position: relative;
+  padding: 0 0 2.8rem 1.5rem;
+}
+
+.geometry-timeline-entry:last-child {
+  padding-bottom: 0;
+}
+
+.geometry-timeline-entry::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  top: 9px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--geo-accent);
+  border: 3px solid var(--geo-paper);
+  box-shadow: 0 0 0 1px var(--geo-accent);
+}
+
+.timeline-date {
+  font-family: var(--geo-mono);
+  color: var(--geo-accent);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.geometry-timeline-entry h3 {
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-speaker {
+  color: var(--geo-ink-muted);
+  font-size: 1rem;
+}
+
+.timeline-topic {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--geo-green);
+  font-family: var(--geo-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.timeline-resources {
+  margin-top: 0.6rem;
+}
+
+.timeline-abstract {
+  max-width: 850px;
+  margin-top: 0.8rem;
+}
+
+/* =========================================
+   FULL SCHEDULE
+   ========================================= */
+
+.geometry-schedule-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--geo-white);
+  border: 1px solid var(--geo-rule);
+}
+
+.geometry-schedule-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.geometry-schedule-table th {
+  background: var(--geo-ink);
+  color: var(--geo-white);
+  font-family: var(--geo-mono);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 1rem;
+}
+
+.geometry-schedule-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--geo-rule);
+  font-size: 0.95rem;
+  vertical-align: top;
+}
+
+.geometry-schedule-table tr:last-child td {
+  border-bottom: none;
+}
+
+.geometry-schedule-table tbody tr:hover {
+  background: var(--geo-paper);
+}
+
+.schedule-date {
+  white-space: nowrap;
+  color: var(--geo-ink-muted);
+  font-family: var(--geo-mono);
+  font-size: 11px !important;
+}
+
+.schedule-title {
+  font-weight: 600;
+}
+
+.schedule-status {
+  display: inline-block;
+  font-family: var(--geo-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.status-upcoming {
+  color: var(--geo-green);
+}
+
+.status-past {
+  color: var(--geo-ink-muted);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.geometry-footer {
+  background: var(--geo-ink);
+  color: #D4D8DC;
+  margin-top: 0;
+  padding: 2.5rem 0;
+}
+
+.geometry-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-title {
+  color: #D5B48A;
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.geometry-footer-inner p:not(.footer-title) {
+  font-size: 0.9rem;
+}
+
+.footer-back-link {
+  color: #D5B48A !important;
+  font-family: var(--geo-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 760px) {
+
+  .geometry-header {
+    padding-bottom: 3rem;
+  }
+
+  .geometry-header-inner,
+  .geometry-main {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .geometry-topline {
+    padding-bottom: 2rem;
+  }
+
+  .institution-label {
+    font-size: 9px;
+    text-align: right;
+  }
+
+  .geometry-eyebrow {
+    margin-top: 2.5rem;
+  }
+
+  .geometry-nav-inner {
+    padding: 0 1.25rem;
+    gap: 1.3rem;
+    overflow-x: auto;
+  }
+
+  .geometry-nav-external {
+    margin-left: 0;
+  }
+
+  .geometry-section {
+    padding: 3.2rem 0;
+  }
+
+  .upcoming-card {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .upcoming-details {
+    padding-left: 0;
+    padding-top: 1.2rem;
+    border-left: none;
+    border-top: 1px solid var(--geo-rule);
+  }
+
+  .geometry-timeline {
+    padding-left: 1.5rem;
+  }
+
+  .geometry-timeline-entry {
+    padding-left: 1rem;
+  }
+
+  .geometry-timeline-entry::before {
+    left: -1.5rem;
+  }
+
+  .geometry-footer-inner {
+    padding: 0 1.25rem;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .geometry-header h1 {
+    font-size: 3rem;
+  }
+
+  .geometry-intro {
+    font-size: 1.05rem;
+  }
+
+  .geometry-header-meta {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .geometry-nav-inner {
+    gap: 1rem;
+  }
+
+  .geometry-nav a {
+    font-size: 10px;
+  }
+}
