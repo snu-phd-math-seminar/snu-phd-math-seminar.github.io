@@ -197,6 +197,14 @@
     },
     {
       "date": "2026-12-03",
+      "title": "Schur's Lemma",
+      "speaker": "Hariom Singh",
+      "topic": "Geometry",
+      "abstract_text": "This talk explores Schur’s Lemma, a fundamental result in representation theory. We discuss its motivation, statement, and proof, followed by key corollaries and applications, emphasizing its role in understanding irreducible representations and characterizing intertwining maps between them.",
+      "notes": ""
+    },
+    {
+      "date": "2026-12-10",
       "title": "Synchronization via Interacting Reinforcement",
       "speaker": "Shelly Verma",
       "topic": "Statistics",
@@ -204,7 +212,7 @@
       "notes": ""
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-17",
       "title": "TBA",
       "speaker": "Laxmi Kumari",
       "topic": "Data Science",
@@ -212,7 +220,7 @@
       "notes": ""
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-24",
       "title": "Magnetic Monopoles (Part 2)",
       "speaker": "Suhas B. Mahesh",
       "topic": "Mathematical Physics",
