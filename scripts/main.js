@@ -5,9 +5,9 @@
 // ==========================================
 const SEMINAR_CONFIG = {
   day: "Thursday",
-  startTime: "12:30 PM",
-  endTime: "01:30 PM",
-  hall: "B108"
+  startTime: "12:00 Noon",
+  endTime: "01:00 PM",
+  hall: "B117"
 };
 
 // ==========================================
