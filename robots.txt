@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snu-phd-math-seminar.github.io/sitemap.xml
