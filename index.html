@@ -5,37 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
   <title>Kernel → Cokernel Circle</title>
+  <meta name="description" content="PhD seminar series of the Department of Mathematics, Shiv Nadar Institute of Eminence. Schedule, abstracts, and gallery of the weekly talks.">
+  <link rel="canonical" href="https://snu-phd-math-seminar.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Fonts -->
+  <!-- Fonts (preconnect saves a round trip before the fonts start loading) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles/main.css">
 
-  <!-- MathJax -->
+  <!-- MathJax: loads without blocking the page. Nothing is typeset on load;
+       scripts/utils.js typesets an element when it is rendered or opened.
+       Calls made before MathJax is ready are queued and flushed in pageReady. -->
   <script>
+    window.__mathQueue = [];
     window.MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' },
+      startup: {
+        typeset: false,
+        pageReady: () => MathJax.startup.defaultPageReady().then(() => {
+          const pending = window.__mathQueue || [];
+          window.__mathQueue = null;
+          if (pending.length) return MathJax.typesetPromise(pending);
+        })
       }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script src="scripts/main.js" defer></script>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+  <script type="module" src="scripts/main.js"></script>
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="Kernel → Cokernel Circle" />
   <meta property="og:title" content="Kernel → Cokernel Circle" />
   <meta property="og:description" content="PhD Seminar Series · Department of Mathematics · Shiv Nadar Institute of Eminence" />
   <meta property="og:url" content="https://snu-phd-math-seminar.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://snu-phd-math-seminar.github.io/favicon.jpg" />
+  <meta property="og:image" content="https://snu-phd-math-seminar.github.io/images/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kernel → Cokernel Circle, PhD Seminar Series, Department of Mathematics, SNIoE" />
 
   <!-- Twitter/X card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kernel → Cokernel Circle" />
   <meta name="twitter:description" content="PhD Seminar Series · Department of Mathematics · Shiv Nadar Institute of Eminence" />
-  <meta name="twitter:image" content="https://snu-phd-math-seminar.github.io/favicon.jpg" />
+  <meta name="twitter:image" content="https://snu-phd-math-seminar.github.io/images/og-image.png" />
 </head>
 
 <body>
