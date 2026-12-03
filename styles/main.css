@@ -452,13 +452,20 @@ section h2 {
 
 .lightbox-close {
   position: fixed;
-  top: 1.5rem;
-  right: 2rem;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.75rem;
   font-size: 2rem;
   color: white;
   cursor: pointer;
   line-height: 1;
   font-family: Georgia, serif;
+}
+
+.lightbox-close:focus-visible {
+  outline-color: #fff;   /* the default red outline is invisible on the dark overlay */
 }
 
 /* ── Past Lectures ── */
