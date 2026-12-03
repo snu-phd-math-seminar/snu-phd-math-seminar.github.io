@@ -74,7 +74,7 @@
   </div>
 </header>
 
-<nav>
+<nav aria-label="Main">
   <ul>
     <li><a href="#upcoming">Upcoming</a></li>
     <li><a href="#gallery">Gallery</a></li>
@@ -98,7 +98,7 @@
 <section id="announcements">
   <h2>Announcements</h2>
 
-  <div class="announcement-card">
+  <div class="announcement-card" data-expires="2026-05-31">
     <div class="announcement-header">
       <span class="announcement-type">Honouring Maryam Mirzakhani</span>
       <span class="announcement-date">Updated on 14 May 2026</span>
@@ -120,13 +120,13 @@
   <h2>Gallery</h2>
 
   <div class="gallery-wrapper">
-    <button class="gallery-nav gallery-prev" id="gallery-prev">
+    <button class="gallery-nav gallery-prev" id="gallery-prev" type="button" aria-label="Previous photos">
       &#10094;
     </button>
 
     <div class="gallery-track" id="gallery-grid"></div>
 
-    <button class="gallery-nav gallery-next" id="gallery-next">
+    <button class="gallery-nav gallery-next" id="gallery-next" type="button" aria-label="Next photos">
       &#10095;
     </button>
   </div>
@@ -232,8 +232,8 @@
 </footer>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <span class="lightbox-close" id="lightbox-close">&times;</span>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">&times;</button>
   <img id="lightbox-img" src="" alt=""/>
 </div>
 
