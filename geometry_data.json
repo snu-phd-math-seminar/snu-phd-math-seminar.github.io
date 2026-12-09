@@ -20,7 +20,22 @@
   "abstract_text": "TBA.",
   "abstract_file": "",
   "notes_file": ""
-}
+},
 
+{
+  "id": "geometry-001",
+  "date": "2026-12-10",
+  "title": "TBA",
+  "speaker": "Speaker Name",
+  "affiliation": "",
+  "topic": "TBA",
+  "location": "Room B108",
+  "start_time": "12:30 PM",
+  "end_time": "01:30 PM",
+  "abstract_text": "TBA.",
+  "abstract_file": "",
+  "notes_file": ""
+}
+   
   ]
 }
