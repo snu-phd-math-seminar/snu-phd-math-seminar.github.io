@@ -6,36 +6,61 @@
     "default_location": ""
   },
   "seminars": [
-    
-{
-  "id": "geometry-001",
-  "date": "2026-12-10",
-  "title": "TBA",
-  "speaker": "Speaker Name",
-  "affiliation": "",
-  "topic": "TBA",
-  "location": "Room B108",
-  "start_time": "12:30 PM",
-  "end_time": "01:30 PM",
-  "abstract_text": "TBA.",
-  "abstract_file": "",
-  "notes_file": ""
-},
-
-{
-  "id": "geometry-001",
-  "date": "2026-12-10",
-  "title": "TBA",
-  "speaker": "Speaker Name",
-  "affiliation": "",
-  "topic": "TBA",
-  "location": "Room B108",
-  "start_time": "12:30 PM",
-  "end_time": "01:30 PM",
-  "abstract_text": "TBA.",
-  "abstract_file": "",
-  "notes_file": ""
-}
-   
+    {
+      "id": "geometry-001",
+      "date": "2026-12-11",
+      "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 1: Connections, Curvature, and the Bianchi Identity",
+      "speaker": "Suhas B Mahesh",
+      "affiliation": "",
+      "topic": "Gauge theory and Yang–Mills connections",
+      "location": "Room B108",
+      "start_time": "12:30 PM",
+      "end_time": "01:30 PM",
+      "abstract_text": "We introduce the general setting: a principal G-bundle P → M over a Riemannian manifold, with Lie algebra g carrying an Ad-invariant inner product, and the adjoint bundle ad P. Beginning with a local connection form A ∈ Ω¹(U, g), we prove the coordinate formula F_μν = ∂_μ A_ν − ∂_ν A_μ + [A_μ, A_ν] for the curvature F_A = dA + A ∧ A, and identify curvature as the obstruction to the covariant exterior derivative squaring to zero: D_A²ω = [F_A ∧ ω]. We verify that curvature transforms homogeneously, F_{A^g} = g⁻¹F_A g, under a gauge transformation, and establish the graded Leibniz rule for D_A. These tools yield the gauge-theoretic Bianchi identity D_A F_A = 0, equivalently dF_A + [A ∧ F_A] = 0, whose coordinate form D_μ F_νρ + D_ν F_ρμ + D_ρ F_μν = 0 we derive by expanding in the basis of 3-forms.",
+      "abstract_file": "Plan_A.pdf",
+      "notes_file": ""
+    },
+    {
+      "id": "geometry-002",
+      "date": "2026-12-18",
+      "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 2: The Yang–Mills Functional and its First Variation",
+      "speaker": "Suhas B Mahesh",
+      "affiliation": "",
+      "topic": "Gauge theory and Yang–Mills connections",
+      "location": "Room B108",
+      "start_time": "12:30 PM",
+      "end_time": "01:30 PM",
+      "abstract_text": "We pass from kinematics to dynamics. For a one-parameter family of connections A_t = A + ta, we prove that the curvature varies as d/dt|_{t=0} F_{A_t} = D_A a. Applying this to the Yang–Mills functional YM(A) = ½ ∫_M |F_A|² dvol_g on a compact manifold without boundary, we obtain the first variation formula δYM(A)(a) = ∫_M ⟨D_A a, F_A⟩ dvol_g. We then prove the integration-by-parts identity ∫_M ⟨D_A α, β⟩ dvol_g = ∫_M ⟨α, D_A* β⟩ dvol_g for the formal L²-adjoint D_A*, using Ad-invariance of the Lie-algebra inner product and Stokes’ theorem. Combining the two results shows that A is a critical point of YM if and only if D_A*F_A = 0, the Yang–Mills equation. We close by translating this equation into the local form D^μ F_μν = 0, taking care to distinguish the normal-coordinate expression from the general metric expression g^μρ D_μ F_ρν = 0, in which the Levi-Civita connection also acts on tensor indices.",
+      "abstract_file": "Plan_A.pdf",
+      "notes_file": ""
+    },
+    {
+      "id": "geometry-003",
+      "date": "2026-12-25",
+      "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 3: Four-Dimensional Geometry and the Hodge Star",
+      "speaker": "Suhas B Mahesh",
+      "affiliation": "",
+      "topic": "Gauge theory and Yang–Mills connections",
+      "location": "Room B108",
+      "start_time": "12:30 PM",
+      "end_time": "01:30 PM",
+      "abstract_text": "We specialise to an oriented Riemannian four-manifold. Using ∗² = (−1)^{k(n−k)} on k-forms in dimension n, we prove that ∗² = 1 on 2-forms, and hence on ad P-valued 2-forms. This yields the orthogonal decomposition Λ²T*M = Λ²₊T*M ⊕ Λ²₋T*M into rank-three self-dual and anti-self-dual subbundles, and correspondingly F_A = F_A⁺ + F_A⁻ with ∗F_A^± = ±F_A^±. The main technical result of the lecture is the formula for the formal adjoint of the covariant exterior derivative, D_A*ω = (−1)^{4(k+1)+1} ∗ D_A ∗ ω, which we derive from the defining adjoint property together with the identity ⟨α, β⟩ dvol_g = α ∧ ∗β and Stokes’ theorem. In the case k = 2 this specialises to the sign-sensitive formula D_A*F_A = − ∗ D_A ∗ F_A, the key to the final lecture.",
+      "abstract_file": "Plan_A.pdf",
+      "notes_file": ""
+    },
+    {
+      "id": "geometry-004",
+      "date": "2027-01-01",
+      "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 4: Instantons are Yang–Mills Connections",
+      "speaker": "Suhas B Mahesh",
+      "affiliation": "",
+      "topic": "Gauge theory and Yang–Mills connections",
+      "location": "Room B108",
+      "start_time": "12:30 PM",
+      "end_time": "01:30 PM",
+      "abstract_text": "We combine the two main strands of the course. Starting from D_A*F_A = − ∗ D_A ∗ F_A, we show that a self-dual connection, F_A = ∗F_A, satisfies D_A*F_A = − ∗ D_A F_A = 0 by the Bianchi identity; the anti-self-dual case, F_A = − ∗ F_A, follows identically. This proves the central result: on an oriented Riemannian four-manifold, every instanton—every connection whose curvature is self-dual or anti-self-dual—is a solution of the Yang–Mills equation. We situate this in the broader picture: the Yang–Mills equation is a second-order PDE, whereas (anti-)self-duality is a first-order equation, so instantons provide a geometrically distinguished supply of solutions. We conclude with a review of the logical architecture of the course—connection, curvature, Bianchi identity, variational principle, Hodge star, instantons—and indicate natural continuations, including moduli spaces of instantons and the role of the self-dual decomposition in Donaldson theory.",
+      "abstract_file": "Plan_A.pdf",
+      "notes_file": ""
+    }
   ]
 }
