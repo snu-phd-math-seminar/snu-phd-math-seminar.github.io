@@ -9,6 +9,20 @@
     {
       "id": "geometry-001",
       "date": "2026-12-11",
+      "title": "Fiber Product of Schemes",
+      "speaker": "Ayush Bohra",
+      "affiliation": "",
+      "topic": "Algebraic Geometry",
+      "location": "Room B113",
+      "start_time": "2:30 PM",
+      "end_time": "03:30 PM",
+      "abstract_text": "We introduce the Fibered Products of Schemes via Category theoretic tools and give some examples.",
+      "abstract_file": "Plan_A.pdf",
+      "notes_file": ""
+    },
+    {
+      "id": "geometry-002",
+      "date": "2026-12-11",
       "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 1: Connections, Curvature, and the Bianchi Identity",
       "speaker": "Suhas B Mahesh",
       "affiliation": "",
@@ -21,7 +35,7 @@
       "notes_file": ""
     },
     {
-      "id": "geometry-002",
+      "id": "geometry-003",
       "date": "2026-12-18",
       "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 2: The Yang–Mills Functional and its First Variation",
       "speaker": "Suhas B Mahesh",
@@ -35,7 +49,7 @@
       "notes_file": ""
     },
     {
-      "id": "geometry-003",
+      "id": "geometry-004",
       "date": "2026-12-25",
       "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 3: Four-Dimensional Geometry and the Hodge Star",
       "speaker": "Suhas B Mahesh",
@@ -45,11 +59,11 @@
       "start_time": "12:30 PM",
       "end_time": "01:30 PM",
       "abstract_text": "We specialise to an oriented Riemannian four-manifold. Using \\(*^2 = (-1)^{k(n-k)}\\) on \\(k\\)-forms in dimension \\(n\\), we prove that \\(*^2 = 1\\) on 2-forms, and hence on \\(\\operatorname{ad}P\\)-valued 2-forms. This yields the orthogonal decomposition \\[\\Lambda^2 T^*M = \\Lambda^2_+ T^*M \\oplus \\Lambda^2_- T^*M\\] into rank-three self-dual and anti-self-dual subbundles, and correspondingly \\(F_A = F_A^+ + F_A^-\\) with \\(*F_A^\\pm = \\pm F_A^\\pm\\). The main technical result of the lecture is the formula for the formal adjoint of the covariant exterior derivative, \\[D_A^* \\omega = (-1)^{4(k+1)+1} * D_A * \\omega,\\] which we derive from the defining adjoint property together with the identity \\(\\langle \\alpha, \\beta \\rangle \\, \\mathrm{dvol}_g = \\alpha \\wedge *\\beta\\) and Stokes' theorem. In the case \\(k = 2\\) this specialises to the sign-sensitive formula \\(D_A^* F_A = - * D_A * F_A\\), the key to the final lecture.",
-      "abstract_file": "Plan_A.pdf",
+      "abstract_file": "",
       "notes_file": ""
     },
     {
-      "id": "geometry-004",
+      "id": "geometry-005",
       "date": "2027-01-01",
       "title": "From the Bianchi Identity to Four-Dimensional Yang–Mills Theory — Lecture 4: Instantons are Yang–Mills Connections",
       "speaker": "Suhas B Mahesh",
