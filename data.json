@@ -209,6 +209,7 @@
       "speaker": "Shelly Verma",
       "topic": "Statistics",
       "abstract_text": "A classical Pólya urn is a simple probabilistic model in which the probability of drawing a particular color changes based on the composition of the urn. In this paper, the authors consider a system of multiple Pólya urns where the evolution of each urn is influenced not only by its own composition but also by the average composition across the entire system. This introduces an interaction between the urns. The central question is whether this interaction causes the urns to synchronize—that is, whether their proportions of red balls converge to a common random limit as time goes to infinity. The paper establishes this synchronization result and then goes further to study the fluctuations of the system around its limiting behavior using central limit theorem techniques.",
+      "image": "images/shelly.jpg",
       "notes": ""
     },
     {
